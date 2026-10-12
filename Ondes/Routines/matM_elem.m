@@ -22,6 +22,11 @@ x1 = S1(1); y1 = S1(2);
 x2 = S2(1); y2 = S2(2);
 x3 = S3(1); y3 = S3(2);
 
+S_hat(:,1) = [1/6; 1/6];
+S_hat(:,2) = [2/3; 1/6];
+S_hat(:,3) = [1/6, 2/3];
+w0 = 1/6;
+
 % calcul de la matrice de masse.
 Mel = ...; 
 % A COMPLETER
