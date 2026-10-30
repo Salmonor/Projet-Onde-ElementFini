@@ -28,8 +28,16 @@ S_hat(:,3) = [1/6, 2/3];
 w0 = 1/6;
 
 % calcul de la matrice de masse.
-Mel = ...; 
-% A COMPLETER
+
+B_l = [S2-S1;S3-S1];
+phi_hat = zeros(3);
+for k = 1:3
+    phi_hat(:,k) = [1-S_hat(1,k)-S_hat(2,k);
+        S_hat(1,k);
+        S_hat(2,k)];
+end
+
+Mel = w0*abs(det(B_l)) * (phi_hat'*phi_hat);
 
   
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
