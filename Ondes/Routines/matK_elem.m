@@ -37,28 +37,28 @@ grad_phi_hat(:,2) = [1; 0];
 grad_phi_hat(:,3) = [0; 1];
 
 % Transformation géométrique associée au triangle courant.
-B_l = [S2-S1;S3-S1];
+B_l = [S2-S1;S3-S1]';
 S_l = S1;
 
 % Boucle sur les fonctions de bases locales.
 Kel = zeros(3);
 grad_phi = B_l'\grad_phi_hat;
-R_hat = B_l*S_hat + S_l;
+R_hat = B_l*S_hat + [S_l',S_l',S_l'];
 
 if Reftri == 1
-    sigma = [sigma_1(R_hat(1,1),R_hat(2,1);
-    sigma_1(R_hat(1,2),R_hat(2,2));
-    sigma_1(R_hat(1,3),R_hat(2,3))];
+    sigma = [sigma_1(R_hat(1,1),R_hat(2,1));
+        sigma_1(R_hat(1,2),R_hat(2,2));
+        sigma_1(R_hat(1,3),R_hat(2,3))];
 else
-    sigma = [sigma_2(R_hat(1,1),R_hat(2,1);
-    sigma_2(R_hat(1,2),R_hat(2,2));
-    sigma_2(R_hat(1,3),R_hat(2,3))];
+    sigma = [sigma_2(R_hat(1,1),R_hat(2,1));
+        sigma_2(R_hat(1,2),R_hat(2,2));
+        sigma_2(R_hat(1,3),R_hat(2,3))];
 end
 
 Kel = w0*abs(det(B_l)) * sum(sigma) * (grad_phi'*grad_phi);
 % Cette formule est valable dans la mesure où grad_phi est constant
 
-      
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                        fin de la routine
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%26

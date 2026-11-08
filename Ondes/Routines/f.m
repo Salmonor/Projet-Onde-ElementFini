@@ -11,9 +11,10 @@ function val = f(x, y)
 % OUTPUT - val: valeur de la fonction sur ce point.
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+X = pi*x;
+Y = pi*y/2;
 
-% A COMPLETER
-
+val = sin(X).*sin(Y) - pi*sin(Y).*cos(X) - pi*sin(X).*cos(Y)/2;
   
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                        fin de la routine

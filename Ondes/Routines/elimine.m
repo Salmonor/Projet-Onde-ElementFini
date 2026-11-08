@@ -23,9 +23,20 @@ FFE = FF;
 % Nombre de sommets dans la discretisation.
 Nbpt = size(AAE,1);
 
-% A COMPLETER
+for i = 1:Nbpt
+    if Refneu(i) == 1
+        FF(i) = 0;
+        for j = 1:(i-1)
+            AAE(i,j) = 0;
+        end
+        AAE(i,i) = 1;
+        for j = (i+1):Nbpt
+            AAE(i,j) = 0;
+        end
+    end
+end
 
-  
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                        fin de la routine
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%26

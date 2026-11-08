@@ -29,35 +29,50 @@ FF = zeros(Nbpt,1);
 
 % Boucle d'assemblage.
 for l=1:Nbtri
-    
+
     % Calcul des matrices elementaires du triangle l.
-    % A COMPLETER
-    
-    % Assemblage des matrices globales.
-    % A COMPLETER
-    
+    S1=Coorneu(Numtri(l,1),:);
+    S2=Coorneu(Numtri(l,2),:);
+    S3=Coorneu(Numtri(l,3),:);
+
+    Kel=matK_elem(S1, S2, S3, Reftri(l));
+
+    Mel=matM_elem(S1, S2, S3);
+
+    % On fait l'assemblage de la matrice globale et du second membre
+
+    for i = [1:3]
+        I = Numtri(l,i);
+        for j = [1:3]
+            J = Numtri(l,j);
+            KK(I,J) = KK(I,J) + Kel(i,j);
+            MM(I,J) = MM(I,J) + Mel(i,j);
+        end
+    end
+
 end
 
 % Calcul du second membre.
-FF = % A COMPLETER
+FF = f(Coorneu(:,1),Coorneu(:,2));
+LL = MM*FF;
 
 % Matrice EF complete.
 AA = MM + KK;
 
 % tilde_AA ET tilde_LL SONT LA MATRICE EF ET LE VECTEUR SECOND MEMBRE
 % APRES PSEUDO_ELIMINATION 
-% ECRIRE LA ROUTINE elimine.m ET INSERER L APPEL A CETTE ROUTINE
-% A UN ENDROIT APPROPRIE
+
+[tilde_AA, tilde_LL] = elimine(AA, LL, Refneu);
 
 % R?solution du prolb?me par inversion.
-UU = tilde_AA \ tilde_FF;
+UU = tilde_AA \ tilde_LL;
 
 % Visualisation de sigma et de la solution.
 if affichage
     afficheSigma(Numtri, Reftri, Coorneu);
     affiche(UU, Numtri, Coorneu, sprintf('Stationnaire - %s', nom_maillage));
 end
-  
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                        fin de la routine
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%26
