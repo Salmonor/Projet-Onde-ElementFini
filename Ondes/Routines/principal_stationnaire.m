@@ -41,9 +41,9 @@ for l=1:Nbtri
 
     % On fait l'assemblage de la matrice globale et du second membre
 
-    for i = [1:3]
+    for i = 1:3
         I = Numtri(l,i);
-        for j = [1:3]
+        for j = 1:3
             J = Numtri(l,j);
             KK(I,J) = KK(I,J) + Kel(i,j);
             MM(I,J) = MM(I,J) + Mel(i,j);
