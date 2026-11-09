@@ -64,8 +64,9 @@ AA = MM + KK;
 
 [tilde_AA, tilde_LL] = elimine(AA, LL, Refneu);
 
-% R?solution du prolb?me par inversion.
+% Résolution du problème par inversion.
 UU = tilde_AA \ tilde_LL;
+M = max(UU)
 
 % Visualisation de sigma et de la solution.
 if affichage
