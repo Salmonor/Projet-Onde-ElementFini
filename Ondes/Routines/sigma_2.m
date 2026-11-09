@@ -18,8 +18,13 @@ function val = sigma_2(x,y)
 
 %%% Résolution numérique 1.14 %%%
 
-k = 12;
-val = 0.25*(2 + sin(k*pi*x))*(2 + sin(k*pi*y));
+% k = 12;
+% val = 0.25*(2 + sin(k*pi*x))*(2 + sin(k*pi*y));
+
+%%% Résolution numérique : cas homogène temporel %%%
+
+c = 2;
+val = c^2;
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                     fin de la fonction
