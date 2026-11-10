@@ -18,7 +18,7 @@ function val = f(x, y)
 % Y = pi*y/2;
 % u = sin(X).*sin(Y);
 
-% val = u * (1+ pi^2 + pi^2/4);
+% val = u * (1+ 5*pi^2/4);
 
 %%% Résolution numérique %%%
 

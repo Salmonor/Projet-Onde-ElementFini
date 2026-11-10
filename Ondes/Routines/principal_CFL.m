@@ -9,11 +9,17 @@
 %% Definition of mesh files and associated mesh steps.
 
 meshFilePath = [ 
-    % A COMPLETER 
+    "geomRect_002.msh";
+    "geomRect_005.msh";
+    "geomRect_01.msh";
+    "geomRect_02.msh"
     ];
 
 steps = [
-    % A COMPLETER
+    0.02;
+    0.05
+    0.1;
+    0.2
     ];
 
 
@@ -33,13 +39,23 @@ for i=1:nbMesh
     [Nbpt, Nbtri, Coorneu, Refneu, Numtri, Reftri] = lecture_msh(meshFilePath(i));
     
     % Assemblage de M et K et calcul de la CFL.
-    % A COMPLETER
+    
+    [Mcond,K] = assembleMCondK(Coorneu,Refneu,Numtri,Reftri);
+    
+    lambda_max = eigs(K, Mcond, 1, 'largestreal');
+    cfl(i) = 2 / sqrt(lambda_max);
+
 end
 
 
 %% Affichage de la cfl en fonction de h.
 
-% A COMPLETER
+figure;
+loglog(steps, cfl, 'o-', 'LineWidth', 1.5);
+grid on;
+xlabel('Pas du maillage h');
+ylabel('CFL critique');
+title('Dépendance de la condition CFL en fonction du maillage');
 
   
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
