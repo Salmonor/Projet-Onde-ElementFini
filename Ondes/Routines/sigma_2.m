@@ -28,7 +28,7 @@ function val = sigma_2(x,y)
 
 %% Partie 3 : simulation numérique d'une lentille
 
-val = 1 + (y-1)^2;
+val = 1 + 0.5*(y-1.5)^2;
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                     fin de la fonction
