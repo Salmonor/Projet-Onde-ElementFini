@@ -30,7 +30,7 @@ massType = 'Exacte'; % 'Cond'; %
 
 % Calcul de la CFL
 
-lambda_max = eigs(K, M, 1, 'largestabs');
+lambda_max = eigs(K, M, 1);
 cfl = 2 / sqrt(lambda_max);
  
 % Calcul du pas de temps.
@@ -59,9 +59,10 @@ niter = floor(Tmax / dt) + 1;
 
 %% Plots of energy and solution.
 ouinon=["oui","non"];
-plot_energy = ouinon(2);
-plot_interp = ouinon(2);
-plot_sol = ouinon(1);
+plot_energy = ouinon(1);
+plot_interp = ouinon(1);
+plot_sol = ouinon(2);
+
 if (strcmp(plot_energy,"oui"))
     figure
     hold on;
@@ -81,13 +82,26 @@ end
 
 %% Interpolation at point.
 if (strcmp(plot_interp,"oui"))
-    CoordsInterpPnts = [2, 1; 4, 1];
+    CoordsInterpPnts = [2, 1; 4, 1; 8, 1.5];
     NbInterpPnts = size(CoordsInterpPnts, 1);
 
     % Calcul de la matrice des coefficients d'interpolation.
     interpolationOp = interpolationP1(Coorneu, Numtri, CoordsInterpPnts);
+    U_interp = interpolationOp*Us;
 
-    % A COMPLETER
+    figure
+    hold on;
+    
+    for i = 1:NbInterpPnts
+        plot(Times,U_interp(i,3:end)', 'DisplayName', sprintf("Interpolée en (%.2f,%.2f)",CoordsInterpPnts(i,1),CoordsInterpPnts(i,2)))
+        xlim([min(Times) max(Times)])
+        xlabel('Temps')
+        ylabel("Solution interpolée")
+    end
+
+    hold off;
+    legend('show');
+    title("Evolution temporelle de la solution en certains points")
 end
 
 if (strcmp(plot_sol,"oui"))

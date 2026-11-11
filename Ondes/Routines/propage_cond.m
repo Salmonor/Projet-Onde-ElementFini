@@ -38,15 +38,14 @@ for i = 1:niter
     % Calcul des énergies.
     
     Kinetic(i) = 0.5*(Us(:,i+1)' - Us(:,i)')/dt * (M - 0.25*dt^2*K) * (Us(:,i+1) - Us(:,i))/dt;
-    Potential(i) = (Us(:,i+1)' + Us(:,i)') * K * (Us(:,i+1) + Us(:,i))/2;
+    Potential(i) = (Us(:,i+1)' + Us(:,i)') * K * (Us(:,i+1) + Us(:,i)) / 8;
     
     % Calcul de la solution par résolution directe du système linéaire
     % (suppose que l'opération M \ b soit efficace, i.e. M diagonale).
     
-    Us(:,i+2) = 2*Us(:,i+1) - Us(:,i) - dt^2*M\K*Us(:,i+1);
+    Us(:,i+2) = 2*Us(:,i+1) - Us(:,i) - dt^2*(M\K*Us(:,i+1));
     
     Times(i) = i * dt;
-end
 end
 
   

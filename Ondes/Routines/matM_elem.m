@@ -29,7 +29,7 @@ w0 = 1/6;
 
 % calcul de la matrice de masse.
 
-B_l = [S2-S1;S3-S1];
+B_l = [S2-S1;S3-S1]';
 phi_hat = zeros(3);
 for k = 1:3
     phi_hat(:,k) = [1-S_hat(1,k)-S_hat(2,k);

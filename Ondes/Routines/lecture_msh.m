@@ -22,8 +22,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 function [Nbpt,Nbtri,Coorneu,Refneu,Numtri,Reftri,Nbaretes,Numaretes,Refaretes]=lecture_msh(nomfile)
 fid=fopen(nomfile,'r');
-if fid <=0,
-   msg=['Le fichier de maillage : ' nomfile ' n''a pas ?t? trouv?'];
+if fid <=0
+   msg= "Le fichier de maillage : " + nomfile + " n'a pas été trouvé";
    error(msg);
 end
 while ~strcmp(fgetl(fid),'$Nodes'), end

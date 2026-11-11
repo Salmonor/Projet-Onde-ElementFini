@@ -13,7 +13,7 @@ function val = sigma_2(x,y)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%% Résolution numérique 1.13 %%%
-val = 1;
+% val = 1;
 % val = sqrt(3)/2;
 
 %%% Résolution numérique 1.14 %%%
@@ -23,8 +23,8 @@ val = 1;
 
 %%% Résolution numérique : cas homogène temporel %%%
 
-%c = 2;
-%val = c^2;
+c = 2;
+val = c^2;
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                     fin de la fonction

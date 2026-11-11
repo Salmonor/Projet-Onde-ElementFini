@@ -19,7 +19,7 @@ N_interp = size(CoordsInterpPnts,1);
 Nbpt = size(Coorneu,1);
 Io = zeros(N_interp,Nbpt);
 Nbtri=size(Numtri,1);
-done = False(N_interp,1);
+done = zeros(N_interp,1);
 
 for l=1:Nbtri
     idx = Numtri(l,:);
@@ -29,14 +29,14 @@ for l=1:Nbtri
 
     D = det([S2-S3;S3-S1]);
     for p=1:N_interp
-        if done(p) == False
+        if done(p) == 0
             P=CoordsInterpPnts(p,:);
             l1 = det([S2-P ; S3-P]) / D;
             l2 = det([S3-P ; S1-P]) / D;
             l3 = 1 - l1 - l2;
             if min([l1 l2 l3]) >= 0
                 Io(p,idx ) = [l1 l2 l3];
-                done(p) = true;
+                done(p) = 1;
             end
         end
 
