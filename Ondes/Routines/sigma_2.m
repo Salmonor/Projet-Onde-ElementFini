@@ -23,12 +23,12 @@ function val = sigma_2(x,y)
 
 %% Partie 2 : cas homogène temporel
 
-% c = 2;
-% val = c^2;
+c = 2;
+val = c^2;
 
 %% Partie 3 : simulation numérique d'une lentille
 
-val = 1 + 0.5*(y-1.5)^2;
+% val = 1 + (y-1)^2;
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                     fin de la fonction
