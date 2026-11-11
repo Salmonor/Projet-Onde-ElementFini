@@ -8,12 +8,10 @@
 
 %% Definition of mesh files and associated mesh steps.
 
-meshFilePath = [ 
-    % A COMPLETER 
+meshFilePath = [ 'geomCarre.geo' , 'geomCarre - 0.01.geo' , 'geomCarre - Copie 0.05.geo' , 'geomCarre - Copie 0.005.geo'
     ];
 
-steps = [
-    % A COMPLETER
+steps = [0.1 , 0.01 , 0.05 , 0.005
     ];
 
 
