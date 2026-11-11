@@ -17,7 +17,7 @@
 
 %% Reading mesh file and assembling matrices.
 
-meshFilePath = % A COMPLETER
+meshFilePath = 'geomRect_02.msh';
 massType = 'Exacte'; % 'Cond'; %  
 
 [Nbpt, Nbtri, Coorneu, Refneu, Numtri, Reftri]=lecture_msh(meshFilePath);
@@ -29,7 +29,9 @@ massType = 'Exacte'; % 'Cond'; %
 %% Computing CLF condition and effective time step.
 
 % Calcul de la CFL
-% A COMPLETER
+
+lambda_max = eigs(K, M, 1, 'largestabs');
+cfl = 2 / sqrt(lambda_max);
  
 % Calcul du pas de temps.
 cfl_factor = 0.95;
@@ -41,7 +43,10 @@ dt = cfl_factor * cfl;
 interpU0 = zeros(Nbpt, 1);
 interpU1 = zeros(Nbpt, 1);
 for i = 1:Nbpt
-    % A COMPLETER
+    x = Coorneu(i,1);
+    y = Coorneu(i,2);
+    interpU0(i) = exp(-50*((x-3)^2 + (y-1)^2));
+    interpU1(i) = 0;
 end
 
 
@@ -49,8 +54,7 @@ end
 
 Tmax = 3.0;
 niter = floor(Tmax / dt) + 1;
-[Us, Kinetic, Potential, Times] = propage_cond % A COMPLETER
-
+[Us, Kinetic, Potential, Times] = propage_cond(M, K, interpU0, interpU1, dt, niter);
 
 
 %% Plots of energy and solution.
@@ -81,7 +85,7 @@ if (strcmp(plot_interp,"oui"))
     NbInterpPnts = size(CoordsInterpPnts, 1);
 
     % Calcul de la matrice des co?fficients d'interpolation.
-    interpolationOp = interpTriP1(Coorneu, Numtri, CoordsInterpPnts);
+    interpolationOp = interpolationP1(Coorneu, Numtri, CoordsInterpPnts);
 
     % A COMPLETER
 end
