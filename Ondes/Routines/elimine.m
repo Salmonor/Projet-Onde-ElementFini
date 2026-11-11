@@ -25,7 +25,7 @@ Nbpt = size(AAE,1);
 
 for i = 1:Nbpt
     if Refneu(i) == 1
-        FF(i) = 0;
+        FFE(i) = 0;
         AAE(i,:) = 0;
         AAE(:,i) = 0;
         AAE(i,i) = 1;

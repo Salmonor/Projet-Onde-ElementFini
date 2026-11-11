@@ -58,21 +58,12 @@ for l=1:Nbtri
 end % for l
 
 % Transformation de la diagonale en une matrice sparse.
-MCond = spdiags(MCondDiag, 0, Nbpt, Nbpt);
+MCond1 = spdiags(MCondDiag, 0, Nbpt, Nbpt);
 
 % Pseudo élimination.
 
-K = KK;
-
-for i = 1:Nbpt
-    if Refneu(i) == 1
-        K(i,:) = 0;
-        K(:,i) = 0;
-        K(i,i) = 1;
-        MCond(i,i) = 1;
-    end
-end
-
+K = elimine(KK, zeros(Nbpt,1), Refneu);
+MCond = elimine(MCond1, zeros(Nbpt,1), Refneu);
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                        fin de la routine
