@@ -11,7 +11,7 @@ function [Us, Kinetic, Potential, Times] = propage_cond(M, K, interpU0, interpU1
 %        * dt : pas de temps du schéma.
 %        * niter : nombre d'itérations
 %
-% OUTPUT * Us : saolution discrète à tous les pas de temps
+% OUTPUT * Us : solution discrète à tous les pas de temps
 %               avec les conditions initiales (matrice Nbpt x niter + 2)
 %        * Kinetic, Potential : énergies cinétique et potentielle (vecteur niter)
 %        * Times : vecteur temps (vecteur niter)
@@ -29,18 +29,21 @@ Potential = zeros(niter, 1);
 Times = zeros(niter, 1);
 
 % Conditions initiales.
-Us(:, 1) = % A COMPLETER
-Us(:, 2) = % A COMPLETER
+Us(:, 1) = interpU0;
+Us(:, 2) = interpU1;
 
 % Interiations.
 for i = 1:niter
     
     % Calcul des énergies.
-    % A COMPLETER
+    
+    Kinetic(i) = 0.5*(Us(:,i+1)' - Us(:,i)')/dt * (M - 0.25*dt^2*K) * (Us(:,i+1) - Us(:,i))/dt;
+    Potential(i) = (Us(:,i+1)' + Us(:,i)') * K * (Us(:,i+1) + Us(:,i))/2;
     
     % Calcul de la solution par résolution directe du système linéaire
     % (suppose que l'opération M \ b soit efficace, i.e. M diagonale).
-    % A COMPLETER
+    
+    Us(:,i+2) = 2*Us(:,i+1) - Us(:,i) - dt^2*M\K*Us(:,i+1);
     
     Times(i) = i * dt;
 end
