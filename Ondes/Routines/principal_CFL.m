@@ -42,7 +42,7 @@ for i=1:nbMesh
     
     [Mcond,K] = assembleMCondK(Coorneu,Refneu,Numtri,Reftri);
     
-    lambda_max = eigs(K, Mcond, 1, 'largestreal');
+    lambda_max = eigs(K, Mcond, 1, 'largestabs');
     cfl(i) = 2 / sqrt(lambda_max);
 
 end
