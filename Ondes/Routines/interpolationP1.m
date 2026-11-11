@@ -1,4 +1,4 @@
-function InterpolationOp = interpolationP1(Coorneu, Numtri, CoordsInterpPnts)
+function Io = interpolationP1(Coorneu, Numtri, CoordsInterpPnts)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % interpTriP1 :
@@ -17,6 +17,30 @@ function InterpolationOp = interpolationP1(Coorneu, Numtri, CoordsInterpPnts)
 
 N_interp = size(CoordsInterpPnts,1);
 Nbpt = size(Coorneu,1);
-InterpolationOp = zeros(N_interp,)
+Io = zeros(N_interp,Nbpt);
+Nbtri=size(Numtri,1);
+done = False(N_interp,1);
+
+for l=1:Nbtri
+    idx = Numtri(l,:);
+    S1 = Coorneu(Numtri(l,1),:);
+    S2 = Coorneu(Numtri(l,2),:);
+    S3 = Coorneu(Numtri(l,3),:);
+
+    D = det([S2-S3;S3-S1]);
+    for p=1:N_interp
+        if done(p) == False
+            P=CoordsInterpPnts(p,:);
+            l1 = det([S2-P ; S3-P]) / D;
+            l2 = det([S3-P ; S1-P]) / D;
+            l3 = 1 - l1 - l2;
+            if min([l1 l2 l3]) >= 0
+                Io(p,idx ) = [l1 l2 l3];
+                done(p) = true;
+            end
+        end
+
+    end 
+end
 
 

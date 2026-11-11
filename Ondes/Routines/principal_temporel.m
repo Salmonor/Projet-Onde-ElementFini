@@ -84,7 +84,7 @@ if (strcmp(plot_interp,"oui"))
     CoordsInterpPnts = [2, 1; 4, 1];
     NbInterpPnts = size(CoordsInterpPnts, 1);
 
-    % Calcul de la matrice des co?fficients d'interpolation.
+    % Calcul de la matrice des coefficients d'interpolation.
     interpolationOp = interpolationP1(Coorneu, Numtri, CoordsInterpPnts);
 
     % A COMPLETER
