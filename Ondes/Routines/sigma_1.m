@@ -12,14 +12,18 @@ function val = sigma_1(x, y)
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%%% Résolution numérique 1.13 - 1.14 %%%
+%% Résolution numérique 1.13 - 1.14
 
 % val = 1;
 
-%%% Résolution numérique : cas homogène temporel %%%
+%% Partie 2 : cas homogène temporel
 
-c = 2;
-val = c^2;
+% c = 2;
+% val = c^2;
+
+%% Partie 3 : Simulation numérique d'une lentille
+
+val = 4;
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

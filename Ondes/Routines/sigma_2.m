@@ -12,19 +12,23 @@ function val = sigma_2(x,y)
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-%%% Résolution numérique 1.13 %%%
+%% Résolution numérique 1.13
 % val = 1;
 % val = sqrt(3)/2;
 
-%%% Résolution numérique 1.14 %%%
+%% Résolution numérique 1.14
 
 % k = 12;
 % val = 0.25*(2 + sin(k*pi*x))*(2 + sin(k*pi*y));
 
-%%% Résolution numérique : cas homogène temporel %%%
+%% Partie 2 : cas homogène temporel
 
-c = 2;
-val = c^2;
+% c = 2;
+% val = c^2;
+
+%% Partie 3 : simulation numérique d'une lentille
+
+val = 1 + (y-1)^2;
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                     fin de la fonction
