@@ -61,7 +61,7 @@ niter = floor(Tmax / dt) + 1;
 ouinon=["oui","non"];
 plot_energy = ouinon(1);
 plot_interp = ouinon(1);
-plot_sol = ouinon(2);
+plot_sol = ouinon(1);
 
 if (strcmp(plot_energy,"oui"))
     figure
@@ -82,7 +82,7 @@ end
 
 %% Interpolation at point.
 if (strcmp(plot_interp,"oui"))
-    CoordsInterpPnts = [2, 1; 4, 1; 8, 1.5];
+    CoordsInterpPnts = [2, 1; 4, 1; 5.5, 1; 7, 1; 8.5, 1];
     NbInterpPnts = size(CoordsInterpPnts, 1);
 
     % Calcul de la matrice des coefficients d'interpolation.
@@ -104,12 +104,32 @@ if (strcmp(plot_interp,"oui"))
     title("Evolution temporelle de la solution en certains points")
 end
 
+%% Représentation de la solution sous forme de Gif (implémentée à l'aide de Mistral AI)
+
 if (strcmp(plot_sol,"oui"))
-for Nt=1:niter
-    affiche(Us(:, Nt), Numtri, Coorneu);
-    pause(1);
-    close all;
-end
+
+    nomFichier = 'prop_temp.gif';
+    umin = min(Us(:));
+    umax = max(Us(:));
+    pas = max(1, floor(niter/100));
+    
+    for n = 1:pas:(niter+1)
+        trisurf(Numtri, Coorneu(:,1), Coorneu(:,2), Us(:, n), ...
+            'EdgeColor', 'none', 'FaceColor', 'interp')
+        view(2);
+        axis equal tight;
+        colorbar
+        title(sprintf('t = %.3f s', (n-1)*dt))
+        drawnow
+    
+        [img, cmap] = frame2im(getframe(gcf));
+        [img, cmap] = rgb2ind(img, 256);
+        if n == 1
+            imwrite(img, cmap, nomFichier, 'gif', 'Loopcount', Inf);
+        else
+            imwrite(img, cmap, nomFichier, 'gif', 'WriteMode', 'append', 'DelayTime', 0.05);
+        end
+    end
 
 end
   

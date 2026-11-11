@@ -30,7 +30,7 @@ Times = zeros(niter, 1);
 
 % Conditions initiales.
 Us(:, 1) = interpU0;
-Us(:, 2) = interpU1;
+Us(:, 2) = interpU0 - 0.5*dt^2*(M\K*interpU0) + dt*interpU1;
 
 % Interiations.
 for i = 1:niter
