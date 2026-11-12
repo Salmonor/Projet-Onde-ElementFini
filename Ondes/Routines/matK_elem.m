@@ -1,4 +1,4 @@
-function Kel = matK_elem(S1, S2, S3, Reftri)
+function Kel = matK_elem(S1, S2, S3, Reftri,cas)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % matK_elem :
@@ -46,13 +46,13 @@ grad_phi = B_l'\grad_phi_hat;
 R_hat = B_l*S_hat + [S_l',S_l',S_l'];
 
 if Reftri == 1
-    sigma = [sigma_1(R_hat(1,1),R_hat(2,1));
-        sigma_1(R_hat(1,2),R_hat(2,2));
-        sigma_1(R_hat(1,3),R_hat(2,3))];
+    sigma = [sigma_1(R_hat(1,1),R_hat(2,1),cas);
+        sigma_1(R_hat(1,2),R_hat(2,2),cas);
+        sigma_1(R_hat(1,3),R_hat(2,3),cas)];
 else
-    sigma = [sigma_2(R_hat(1,1),R_hat(2,1));
-        sigma_2(R_hat(1,2),R_hat(2,2));
-        sigma_2(R_hat(1,3),R_hat(2,3))];
+    sigma = [sigma_2(R_hat(1,1),R_hat(2,1),cas);
+        sigma_2(R_hat(1,2),R_hat(2,2),cas);
+        sigma_2(R_hat(1,3),R_hat(2,3),cas)];
 end
 
 Kel = w0*abs(det(B_l)) * sum(sigma) * (grad_phi'*grad_phi);

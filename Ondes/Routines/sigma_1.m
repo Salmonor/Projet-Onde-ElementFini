@@ -1,4 +1,4 @@
-function val = sigma_1(x, y)
+function val = sigma_1(x, y,cas)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % sigma_1 :
@@ -12,19 +12,25 @@ function val = sigma_1(x, y)
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+%% Validation
+
+if (strcmp(cas,"Validation"))
+    val = 1;
+end
+
+
 %% Résolution numérique 1.13 - 1.14
 
-% val = 1;
+if (strcmp(cas,"Partie 1.1")||strcmp(cas,"Partie 1.2"))
+    val = 6;
+end
 
-%% Partie 2 : cas homogène temporel
+%% Partie 2 : cas homogène temporel & Partie 3 : Simulation numérique d'une lentille
 
-c = 2;
-val = c^2;
-
-%% Partie 3 : Simulation numérique d'une lentille
-
-% val = 4;
-
+if (strcmp(cas,"Partie 2")||strcmp(cas,"Partie 3"))
+    c = 2;
+    val = c^2;
+end
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                                                     fin de la fonction

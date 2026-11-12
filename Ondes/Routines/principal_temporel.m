@@ -17,13 +17,18 @@
 
 %% Reading mesh file and assembling matrices.
 
-meshFilePath = 'geomRect_02.msh';
+meshFilePath = 'geomRect_002.msh';
 massType = 'Exacte'; % 'Cond'; %  
 
 [Nbpt, Nbtri, Coorneu, Refneu, Numtri, Reftri]=lecture_msh(meshFilePath);
 
-%Assemblage des matrices M et K 
-[M, K] = assembleMCondK(Coorneu, Refneu, Numtri, Reftri);
+cas = "Partie 2";
+
+%Assemblage des matrices M et K
+tic
+[M, K] = assembleMCondK(Coorneu, Refneu, Numtri, Reftri,cas);
+temps_calcul = toc;
+fprintf('Temps de calcul (assemblage des matrices) : %.2f s\n', temps_calcul);
 
 
 %% Computing CLF condition and effective time step.
@@ -54,8 +59,10 @@ end
 
 Tmax = 3.0;
 niter = floor(Tmax / dt) + 1;
+tic
 [Us, Kinetic, Potential, Times] = propage_cond(M, K, interpU0, interpU1, dt, niter);
-
+temps_calcul = toc;
+fprintf('Temps de calcul (saute-mouton) : %.2f s\n', temps_calcul);
 
 %% Plots of energy and solution.
 ouinon=["oui","non"];
@@ -75,9 +82,9 @@ if (strcmp(plot_energy,"oui"))
     legend('P', 'K', 'E', 'Location', 'SouthEast')
     
     %solution a l instant final
-    affiche(Us(:, end), Numtri, Coorneu);
+    affiche(Us(:, end), Numtri, Coorneu, sprintf("Solution à Tmax = %.2f",Tmax));
     %coefficient sigma
-    afficheSigma(Numtri, Reftri, Coorneu);
+    afficheSigma(Numtri, Reftri, Coorneu,cas);
 end
 
 %% Interpolation at point.
@@ -94,13 +101,12 @@ if (strcmp(plot_interp,"oui"))
     
     for i = 1:NbInterpPnts
         plot(Times,U_interp(i,3:end)', 'DisplayName', sprintf("Interpolée en (%.2f,%.2f)",CoordsInterpPnts(i,1),CoordsInterpPnts(i,2)))
-        xlim([min(Times) max(Times)])
-        xlabel('Temps')
-        ylabel("Solution interpolée")
     end
 
-    hold off;
-    legend('show');
+    xlim([min(Times) max(Times)])
+    xlabel('Temps')
+    ylabel("Solution interpolée")
+    legend('show')
     title("Evolution temporelle de la solution en certains points")
 end
 
@@ -108,6 +114,7 @@ end
 
 if (strcmp(plot_sol,"oui"))
 
+    figure
     nomFichier = 'prop_temp.gif';
     umin = min(Us(:));
     umax = max(Us(:));

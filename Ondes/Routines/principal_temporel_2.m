@@ -22,8 +22,13 @@ massType = 'Exacte'; % 'Cond'; %
 
 [Nbpt, Nbtri, Coorneu, Refneu, Numtri, Reftri]=lecture_msh(meshFilePath);
 
+cas = "Partie 3";
+
 %Assemblage des matrices M et K 
-[M, K] = assembleMCondK(Coorneu, Refneu, Numtri, Reftri);
+tic
+[M, K] = assembleMCondK(Coorneu, Refneu, Numtri, Reftri, cas);
+temps_calcul = toc;
+fprintf('Temps de calcul (assemblage des matrices) : %.2f s\n', temps_calcul);
 
 
 %% Computing CLF condition and effective time step.
@@ -54,13 +59,15 @@ end
 
 Tmax = 3.0;
 niter = floor(Tmax / dt) + 1;
+tic
 [Us, Kinetic, Potential, Times] = propage_cond(M, K, interpU0, interpU1, dt, niter);
-
+temps_calcul = toc;
+fprintf('Temps de calcul (saute-mouton) : %.2f s\n', temps_calcul);
 
 %% Plots of energy and solution.
 ouinon=["oui","non"];
-plot_energy = ouinon(2);
-plot_interp = ouinon(2);
+plot_energy = ouinon(1);
+plot_interp = ouinon(1);
 plot_sol = ouinon(1);
 
 if (strcmp(plot_energy,"oui"))
@@ -75,9 +82,9 @@ if (strcmp(plot_energy,"oui"))
     legend('P', 'K', 'E', 'Location', 'SouthEast')
     
     %solution a l instant final
-    affiche(Us(:, end), Numtri, Coorneu);
+    affiche(Us(:, end), Numtri, Coorneu, sprintf("Solution à Tmax = %.2f",Tmax));
     %coefficient sigma
-    afficheSigma(Numtri, Reftri, Coorneu);
+    afficheSigma(Numtri, Reftri, Coorneu,cas);
 end
 
 %% Interpolation at point.
@@ -99,7 +106,6 @@ if (strcmp(plot_interp,"oui"))
     xlim([min(Times) max(Times)])
     xlabel('Temps')
     ylabel("Solution interpolée")
-    hold off;
     legend('show');
     title("Evolution temporelle de la solution en certains points")
     
@@ -109,6 +115,7 @@ end
 
 if (strcmp(plot_sol,"oui"))
 
+    figure
     nomFichier = 'lentille.gif';
     umin = min(Us(:));
     umax = max(Us(:));

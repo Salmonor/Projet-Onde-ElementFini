@@ -1,4 +1,4 @@
-function afficheSigma(Numtri, Reftri, Coorneu)
+function afficheSigma(Numtri, Reftri, Coorneu, cas)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % affiche:
@@ -40,9 +40,9 @@ for i=1:Nbtri
         disc_idx = (i - 1) * Nloc + j;
         xy = Coorneu(Numtri(i, j), :);
         if Reftri(i) == 1
-            Sigma(disc_idx) = sigma_1(xy(1), xy(2));
+            Sigma(disc_idx) = sigma_1(xy(1), xy(2), cas);
         else
-            Sigma(disc_idx) = sigma_2(xy(1), xy(2));
+            Sigma(disc_idx) = sigma_2(xy(1), xy(2), cas);
         end
         CoorneuDisc(disc_idx, :) = xy;
         NumtriDisc(i, j) = disc_idx;

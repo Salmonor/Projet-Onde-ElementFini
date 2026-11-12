@@ -1,4 +1,4 @@
-function [MCond, K] = assembleMCondK(Coorneu, Refneu, Numtri, Reftri)
+function [MCond, K] = assembleMCondK(Coorneu, Refneu, Numtri, Reftri,cas)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % assembleMCondK :
@@ -33,7 +33,7 @@ for l=1:Nbtri
     
     % Assemblage de la matrice de rigidité.
 
-    Kel=matK_elem(S1, S2, S3, Reftri(l));
+    Kel=matK_elem(S1, S2, S3, Reftri(l),cas);
 
     % On fait l'assemblage de la matrice globale et du second membre
 

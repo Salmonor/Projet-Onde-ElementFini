@@ -6,14 +6,14 @@ function [Us, Kinetic, Potential, Times] = propage_implicite(M, K, interpU0, int
 %
 % SYNOPSIS [Us, Kinetic, Potential, Times] = propage(M, K, interpU0, interpU1, dt, niter)
 %
-% INPUT  * M, K : matrice de masse et de rigidit?
-%        * interpU0, interpU1 : interpol?e en espace des conditions initiales
-%        * dt : pas de temps du sch?ma.
-%        * niter : nombre d'it?rations
+% INPUT  * M, K : matrice de masse et de rigidité
+%        * interpU0, interpU1 : interpolée en espace des conditions initiales
+%        * dt : pas de temps du schéma.
+%        * niter : nombre d'itérations
 %
-% OUTPUT * Us : saolution discr?te ? tous les pas de temps
+% OUTPUT * Us : saolution discrète à tous les pas de temps
 %               avec les conditions initiales (matrice Nbpt x niter + 2)
-%        * Kinetic, Potential : ?nergies cin?tique et potentielle (vecteur niter)
+%        * Kinetic, Potential : énergies cinétique et potentielle (vecteur niter)
 %        * Times : vecteur temps (vecteur niter)
 %
 % NOTE (1) On utilise la décomposition de Cholesky pour résoudre les
@@ -22,8 +22,11 @@ function [Us, Kinetic, Potential, Times] = propage_implicite(M, K, interpU0, int
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Calcul de la décomposition de Cholesky de la matrice de masse.
+tic
 A = M + dt^2*K/4;
 cholU = chol(A);
+temps_calcul = toc;
+fprintf('Temps de calcul (Cholesky) : %.2f s\n', temps_calcul);
 % pour calculer l'inverse appliqué à V il suffit d ecrire cholU \ (cholU' \ V);
 
 % Allocation.
@@ -35,7 +38,11 @@ Times = zeros(niter, 1);
 
 % Conditions initiales.
 Us(:, 1) = interpU0;
-Us(:, 2) = interpU0 - 0.5*dt^2*(M\K*interpU0) + dt*interpU1;
+Us(:, 2) = interpU0 - 0.5*dt^2*(M\(K*interpU0)) + dt*interpU1;
+
+B1 = 2*(M - 0.25*dt^2*K);
+B2 = M + 0.25*dt^2*K;
+
 
 % Iteriations.
 for i = 1:niter
@@ -47,7 +54,7 @@ for i = 1:niter
     
     % Calcul de la solution à l'itération suivante par descente remontée.
     
-    V = 2*(M-0.25*dt^2*K)*Us(:,i+1) - (M + 0.25*dt^2*K)*Us(:,i);
+    V = B1*Us(:,i+1) - B2*Us(:,i);
     Us(:,i+2) = cholU \ (cholU' \ V);
     
     Times(i) = i * dt;

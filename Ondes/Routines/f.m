@@ -1,4 +1,4 @@
-function val = f(x, y)
+function val = f(x, y, cas)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % f :
@@ -14,18 +14,22 @@ function val = f(x, y)
 
 %%% Validation du code avec sigma = 1 %%%%
 
-% X = pi*x;
-% Y = pi*y/2;
-% u = sin(X).*sin(Y);
-
-% val = u * (1+ pi^2 + pi^2/4);
+if (strcmp(cas,"Validation"))
+    X = pi*x;
+    Y = pi*y/2;
+    u = sin(X).*sin(Y);
+    
+    val = u * (1+ pi^2 + pi^2/4);
+end
 
 %%% Résolution numérique %%%
 
-X = (2*x - 9)/7.2 ;
-Y = (y-1)/0.8 ;
-
-val = 600*exp(-X.^2 - Y.^2);
+if (strcmp(cas,"Partie 1.1") || strcmp(cas,"Partie 1.2"))
+    X = (2*x - 9)/7.2 ;
+    Y = (y-1)/0.8 ;
+    
+    val = 600*exp(-X.^2 - Y.^2);
+end
 
   
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
