@@ -39,6 +39,19 @@ codegen/
 *.sbproj.backup
 *.sbproj.bak
 
-/Ondes/Routines/Figures/Partie 1/Res_num_Q1_13_sigma.png
+# Sorties générées à l'exécution des scripts (dans le dossier de la partie).
+# Les figures de référence, elles, sont versionnées dans PartieN_*/figures/.
+/Partie*/*.gif
+/Partie*/*.png
+/Partie*/*.fig
 
-/Ondes/lentille.gif
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+__MACOSX/
+
+# Windows
+Thumbs.db
+desktop.ini
